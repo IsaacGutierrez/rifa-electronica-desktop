@@ -1,0 +1,35 @@
+<Window x:Class="TombolaElectronica.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tómbola Electrónica" Height="669.323" Width="834.562" WindowState="Maximized" WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize"
+        Background="Transparent" MaxHeight="{x:Static SystemParameters.MaximizedPrimaryScreenHeight}" MaxWidth="{x:Static SystemParameters.MaximizedPrimaryScreenWidth}">
+    <Grid Margin="10"><Border CornerRadius="20" Background="{StaticResource SurfaceBrush}" Effect="{StaticResource WindowShadow}"><Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{StaticResource RicaBlue}" BorderBrush="{StaticResource RicaRed}" BorderThickness="0,0,0,5" CornerRadius="20,20,0,0" Padding="24,18">
+            <Grid><Label Content="Tómbola Electrónica" Name="label1" FontSize="56" FontFamily="Segoe UI Light" Foreground="White" HorizontalAlignment="Center" />
+            <Button Style="{StaticResource CloseButton}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-6,6,0" Click="BtnClose_Click" /></Grid>
+        </Border>
+
+        <!-- Side toolbar -->
+        <Border Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,24,0,0" Background="White" CornerRadius="14" Padding="12" Effect="{StaticResource CardShadow}">
+            <StackPanel>
+                <Image Height="48" Width="48" Name="image8" Stretch="Uniform" Source="Images/avatar.png" Cursor="Hand" ToolTip="Empleados" MouseDown="image8_MouseDown" />
+                <Image Height="48" Width="48" Margin="0,16,0,0" Name="image9" Source="Images/present.png" Stretch="Uniform" Cursor="Hand" ToolTip="Premios" MouseDown="image9_MouseDown" />
+                <Image Height="48" Width="48" Margin="0,16,0,0" ToolTip="Ganadores" Cursor="Hand" Stretch="Uniform" Source="Images/Imagen-animada-Regalos-de-navidad-64.gif" MouseDown="Image_MouseDown_1" />
+            </StackPanel>
+        </Border>
+
+        <!-- Center -->
+        <StackPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Border Background="White" CornerRadius="20" Padding="30,16" HorizontalAlignment="Center" Effect="{StaticResource CardShadow}">
+                <Image Name="image2" Stretch="Uniform" Source="Images/gruporica_logo.png" Height="150" Cursor="Hand" MouseDown="image2_MouseDown" />
+            </Border>
+            <Image Name="image1" Margin="0,30,0,0" Stretch="Uniform" Source="Images/tombola_rica.png" Height="294" Cursor="Hand" MouseDown="image1_MouseDown" />
+        </StackPanel>
+    </Grid></Border></Grid>
+</Window>

@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="TombolaDBModel.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2008" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityContainer Name="TombolaDBModelStoreContainer">
+    <EntitySet Name="ConteoPremios" EntityType="TombolaDBModel.Store.ConteoPremios" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Departamentos" EntityType="TombolaDBModel.Store.Departamentos" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Empleados" EntityType="TombolaDBModel.Store.Empleados" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Ganadores" EntityType="TombolaDBModel.Store.Ganadores" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="Premios" EntityType="TombolaDBModel.Store.Premios" store:Type="Tables" Schema="dbo" />
+  </EntityContainer>
+  <EntityType Name="ConteoPremios">
+    <Key>
+      <PropertyRef Name="GrupoId" />
+    </Key>
+    <Property Name="GrupoId" Type="int" Nullable="false" />
+    <Property Name="Ganado" Type="int" />
+    <Property Name="Pendiente" Type="int" />
+  </EntityType>
+  <EntityType Name="Departamentos">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="Grupo" Type="int" />
+    <Property Name="Departamento" Type="varchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="Empleados">
+    <Key>
+      <PropertyRef Name="Codigo" />
+    </Key>
+    <Property Name="Codigo" Type="int" Nullable="false" />
+    <Property Name="Nombre" Type="varchar" MaxLength="100" />
+    <Property Name="Grupo" Type="int" />
+    <Property Name="Compania" Type="varchar" MaxLength="100" />
+    <Property Name="Localidad" Type="varchar" MaxLength="100" />
+    <Property Name="Puesto" Type="varchar" MaxLength="100" />
+    <Property Name="Departamento" Type="varchar" MaxLength="100" />
+    <Property Name="EstatusId" Type="int" />
+    <Property Name="EstatusDescripcion" Type="varchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="Ganadores">
+    <Key>
+      <PropertyRef Name="Codigo" />
+    </Key>
+    <Property Name="Codigo" Type="int" Nullable="false" />
+    <Property Name="Nombre" Type="varchar" MaxLength="100" />
+    <Property Name="Premio" Type="varchar" MaxLength="100" />
+    <Property Name="Grupo" Type="int" />
+  </EntityType>
+  <EntityType Name="Premios">
+    <Key>
+      <PropertyRef Name="PremioId" />
+    </Key>
+    <Property Name="PremioId" Type="int" Nullable="false" />
+    <Property Name="Descripcion" Type="varchar" MaxLength="150" />
+    <Property Name="Estatus" Type="varchar" MaxLength="10" />
+    <Property Name="Grupo" Type="int" />
+  </EntityType>
+</Schema>

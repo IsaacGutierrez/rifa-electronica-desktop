@@ -1,0 +1,257 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="TombolaDBModel.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2008" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityContainer Name="TombolaDBModelStoreContainer">
+          <EntitySet Name="ConteoPremios" EntityType="TombolaDBModel.Store.ConteoPremios" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="Departamentos" EntityType="TombolaDBModel.Store.Departamentos" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="Empleados" EntityType="TombolaDBModel.Store.Empleados" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="Ganadores" EntityType="TombolaDBModel.Store.Ganadores" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="OrdenGruposPremios" EntityType="TombolaDBModel.Store.OrdenGruposPremios" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="Premios" EntityType="TombolaDBModel.Store.Premios" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="Secuencias" EntityType="TombolaDBModel.Store.Secuencias" store:Type="Tables" Schema="dbo" />
+        </EntityContainer>
+        <EntityType Name="ConteoPremios">
+          <Key>
+            <PropertyRef Name="GrupoId" />
+          </Key>
+          <Property Name="GrupoId" Type="int" Nullable="false" />
+          <Property Name="Ganado" Type="int" />
+          <Property Name="Pendiente" Type="int" />
+        </EntityType>
+        <EntityType Name="Departamentos">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="Grupo" Type="int" />
+          <Property Name="Departamento" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Empleados">
+          <Key>
+            <PropertyRef Name="Codigo" />
+          </Key>
+          <Property Name="Codigo" Type="int" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="100" />
+          <Property Name="Grupo" Type="int" />
+          <Property Name="Compania" Type="varchar" MaxLength="100" />
+          <Property Name="Localidad" Type="varchar" MaxLength="100" />
+          <Property Name="Puesto" Type="varchar" MaxLength="100" />
+          <Property Name="Departamento" Type="varchar" MaxLength="100" />
+          <Property Name="EstatusId" Type="int" />
+          <Property Name="EstatusDescripcion" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Ganadores">
+          <Key>
+            <PropertyRef Name="Codigo" />
+          </Key>
+          <Property Name="Codigo" Type="int" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="100" />
+          <Property Name="Premio" Type="varchar" MaxLength="100" />
+          <Property Name="Grupo" Type="int" />
+        </EntityType>
+        <EntityType Name="OrdenGruposPremios">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Grupo" Type="int" />
+          <Property Name="Ronda" Type="int" />
+        </EntityType>
+        <EntityType Name="Premios">
+          <Key>
+            <PropertyRef Name="PremioId" />
+          </Key>
+          <Property Name="PremioId" Type="int" Nullable="false" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="150" />
+          <Property Name="Estatus" Type="varchar" MaxLength="10" />
+          <Property Name="Grupo" Type="int" />
+        </EntityType>
+        <EntityType Name="Secuencias">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Secuencia" Type="int" />
+          <Property Name="Ronda" Type="int" />
+        </EntityType>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="TombolaDBModel" Alias="Self" p1:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:p1="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="TombolaDBEntities" p1:LazyLoadingEnabled="true">
+          <EntitySet Name="ConteoPremios" EntityType="TombolaDBModel.ConteoPremios" />
+          <EntitySet Name="Departamentos" EntityType="TombolaDBModel.Departamentos" />
+          <EntitySet Name="Empleados" EntityType="TombolaDBModel.Empleados" />
+          <EntitySet Name="Ganadores" EntityType="TombolaDBModel.Ganadores" />
+          <EntitySet Name="Premios" EntityType="TombolaDBModel.Premios" />
+          <EntitySet Name="OrdenGruposPremios" EntityType="TombolaDBModel.OrdenGruposPremios" />
+          <EntitySet Name="Secuencias" EntityType="TombolaDBModel.Secuencias" />
+        </EntityContainer>
+        <EntityType Name="ConteoPremios">
+          <Key>
+            <PropertyRef Name="GrupoId" />
+          </Key>
+          <Property Name="GrupoId" Type="Int32" Nullable="false" />
+          <Property Name="Ganado" Type="Int32" />
+          <Property Name="Pendiente" Type="Int32" />
+        </EntityType>
+        <EntityType Name="Departamentos">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="Grupo" Type="Int32" />
+          <Property Name="Departamento" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Empleados">
+          <Key>
+            <PropertyRef Name="Codigo" />
+          </Key>
+          <Property Name="Codigo" Type="Int32" Nullable="false" />
+          <Property Name="Nombre" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="Grupo" Type="Int32" />
+          <Property Name="Compania" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="Localidad" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="Puesto" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="Departamento" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="EstatusId" Type="Int32" />
+          <Property Name="EstatusDescripcion" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Ganadores">
+          <Key>
+            <PropertyRef Name="Codigo" />
+          </Key>
+          <Property Name="Codigo" Type="Int32" Nullable="false" />
+          <Property Name="Nombre" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="Premio" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="Grupo" Type="Int32" />
+        </EntityType>
+        <EntityType Name="Premios">
+          <Key>
+            <PropertyRef Name="PremioId" />
+          </Key>
+          <Property Name="PremioId" Type="Int32" Nullable="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="150" Unicode="false" FixedLength="false" />
+          <Property Name="Estatus" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="Grupo" Type="Int32" />
+        </EntityType>
+        <EntityType Name="OrdenGruposPremios">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="Int32" Name="Grupo" />
+          <Property Type="Int32" Name="Ronda" />
+        </EntityType>
+        <EntityType Name="Secuencias">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="Secuencia" />
+          <Property Type="Int32" Name="Ronda" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="TombolaDBModelStoreContainer" CdmEntityContainer="TombolaDBEntities">
+          <EntitySetMapping Name="ConteoPremios">
+            <EntityTypeMapping TypeName="TombolaDBModel.ConteoPremios">
+              <MappingFragment StoreEntitySet="ConteoPremios">
+                <ScalarProperty Name="GrupoId" ColumnName="GrupoId" />
+                <ScalarProperty Name="Ganado" ColumnName="Ganado" />
+                <ScalarProperty Name="Pendiente" ColumnName="Pendiente" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Departamentos">
+            <EntityTypeMapping TypeName="TombolaDBModel.Departamentos">
+              <MappingFragment StoreEntitySet="Departamentos">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Grupo" ColumnName="Grupo" />
+                <ScalarProperty Name="Departamento" ColumnName="Departamento" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Empleados">
+            <EntityTypeMapping TypeName="TombolaDBModel.Empleados">
+              <MappingFragment StoreEntitySet="Empleados">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Grupo" ColumnName="Grupo" />
+                <ScalarProperty Name="Compania" ColumnName="Compania" />
+                <ScalarProperty Name="Localidad" ColumnName="Localidad" />
+                <ScalarProperty Name="Puesto" ColumnName="Puesto" />
+                <ScalarProperty Name="Departamento" ColumnName="Departamento" />
+                <ScalarProperty Name="EstatusId" ColumnName="EstatusId" />
+                <ScalarProperty Name="EstatusDescripcion" ColumnName="EstatusDescripcion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Ganadores">
+            <EntityTypeMapping TypeName="TombolaDBModel.Ganadores">
+              <MappingFragment StoreEntitySet="Ganadores">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Premio" ColumnName="Premio" />
+                <ScalarProperty Name="Grupo" ColumnName="Grupo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Premios">
+            <EntityTypeMapping TypeName="TombolaDBModel.Premios">
+              <MappingFragment StoreEntitySet="Premios">
+                <ScalarProperty Name="PremioId" ColumnName="PremioId" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+                <ScalarProperty Name="Grupo" ColumnName="Grupo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrdenGruposPremios">
+            <EntityTypeMapping TypeName="TombolaDBModel.OrdenGruposPremios">
+              <MappingFragment StoreEntitySet="OrdenGruposPremios">
+                <ScalarProperty Name="Ronda" ColumnName="Ronda" />
+                <ScalarProperty Name="Grupo" ColumnName="Grupo" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Secuencias">
+            <EntityTypeMapping TypeName="TombolaDBModel.Secuencias">
+              <MappingFragment StoreEntitySet="Secuencias">
+                <ScalarProperty Name="Ronda" ColumnName="Ronda" />
+                <ScalarProperty Name="Secuencia" ColumnName="Secuencia" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

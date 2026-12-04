@@ -1,0 +1,68 @@
+<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:TombolaElectronica" x:Class="TombolaElectronica.FormularioPremios"
+        Title="Premios" Height="674.729" Width="700.722" WindowState="Maximized" Loaded="Window_Loaded_1" WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize"
+        Background="Transparent" MaxHeight="{x:Static SystemParameters.MaximizedPrimaryScreenHeight}" MaxWidth="{x:Static SystemParameters.MaximizedPrimaryScreenWidth}">
+    <Window.Resources>
+        <local:DataSet1 x:Key="dataSet1"/>
+        <CollectionViewSource x:Key="premiosViewSource" Source="{Binding Premios, Source={StaticResource dataSet1}}"/>
+    </Window.Resources>
+
+    <Grid Margin="10"><Border CornerRadius="20" Background="{StaticResource SurfaceBrush}" Effect="{StaticResource WindowShadow}"><Grid DataContext="{StaticResource premiosViewSource}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{StaticResource RicaBlue}" BorderBrush="{StaticResource RicaRed}" BorderThickness="0,0,0,5" CornerRadius="20,20,0,0" Padding="24,12">
+            <Grid>
+                <Border Background="White" CornerRadius="12" Padding="14,6" HorizontalAlignment="Left">
+                    <Image Stretch="Uniform" Source="Images/gruporica_logo.png" Height="64" />
+                </Border>
+                <Label Content="Premios de la Rifa" FontFamily="Segoe UI Light" FontSize="43" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Name="txtArea" />
+                <Button Style="{StaticResource CloseButton}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-6,-12,0" Click="BtnClose_Click" />
+            </Grid>
+        </Border>
+
+        <!-- Detail form -->
+        <Border Grid.Row="1" Name="border1" Margin="0,24,0,16" Padding="24,18" Width="640" HorizontalAlignment="Center" Background="White" CornerRadius="12" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Effect="{StaticResource CardShadow}">
+            <Grid Name="grid1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="110" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Label Content="Premio Id:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" FontWeight="SemiBold" />
+                <TextBox Grid.Row="0" Grid.Column="1" Height="30" Width="80" HorizontalAlignment="Left" Margin="3" Name="premioIdTextBox" Text="{Binding Path=PremioId, Mode=TwoWay, ValidatesOnExceptions=true, NotifyOnValidationError=true}" />
+                <Label Content="Descripcion:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" FontWeight="SemiBold" />
+                <TextBox Grid.Row="1" Grid.Column="1" Height="30" Margin="3" Name="descripcionTextBox" Text="{Binding Path=Descripcion, Mode=TwoWay, ValidatesOnExceptions=true, NotifyOnValidationError=true}" />
+                <Label Content="Estatus:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" FontWeight="SemiBold" />
+                <TextBox Grid.Row="2" Grid.Column="1" Height="30" Width="80" HorizontalAlignment="Left" Margin="3" Name="estatusTextBox" Text="{Binding Path=Estatus, Mode=TwoWay, ValidatesOnExceptions=true, NotifyOnValidationError=true}" />
+                <Label Content="Grupo:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" FontWeight="SemiBold" />
+                <TextBox Grid.Row="3" Grid.Column="1" Height="30" Width="80" HorizontalAlignment="Left" Margin="3" x:Name="estatusTextBox_Copy" Text="{Binding Grupo, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+                <Button Content="Guardar" Grid.Row="4" Grid.Column="1" Height="36" Width="120" HorizontalAlignment="Right" Margin="3,14,3,0" Name="button2" Click="button2_Click" />
+            </Grid>
+        </Border>
+
+        <!-- Prizes list -->
+        <Border Grid.Row="2" Width="640" HorizontalAlignment="Center" Margin="0,0,0,40" Background="White" CornerRadius="12" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Effect="{StaticResource CardShadow}">
+            <DataGrid AutoGenerateColumns="False" EnableRowVirtualization="True" ItemsSource="{Binding}" Margin="4" BorderThickness="0" Name="premiosDataGrid" RowDetailsVisibilityMode="VisibleWhenSelected">
+                <DataGrid.Columns>
+                    <DataGridTextColumn x:Name="premioIdColumn" Binding="{Binding Path=PremioId}" Header="Premio Id" Width="SizeToHeader" />
+                    <DataGridTextColumn x:Name="descripcionColumn" Binding="{Binding Path=Descripcion}" Header="Descripcion" Width="390" />
+                    <DataGridTextColumn x:Name="estatusColumn" Binding="{Binding Path=Estatus}" Header="Estatus" Width="70" />
+                    <DataGridTextColumn x:Name="grupoColumn" Binding="{Binding Path=Grupo}" Header="Grupo" Width="70" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid></Border></Grid>
+</Window>

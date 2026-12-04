@@ -1,0 +1,94 @@
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\bin\Debug\TombolaElectronica.exe.config
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\bin\Debug\TombolaElectronica.exe
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\bin\Debug\TombolaElectronica.pdb
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\bin\Debug\TombolaData.dll
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\bin\Debug\EntityFramework.dll
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\bin\Debug\TombolaData.pdb
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\bin\Debug\EntityFramework.xml
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.csprojResolveAssemblyReference.cache
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioRifa.baml
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\MainWindow.baml
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioEmpleados.g.cs
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioRifa.g.cs
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\MainWindow.g.cs
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioPremios.g.cs
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\App.g.cs
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\GeneratedInternalTypeHelper.g.cs
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica_MarkupCompile.cache
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica_MarkupCompile.lref
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioEmpleados.baml
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioPremios.baml
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.g.resources
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.Properties.Resources.resources
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.csproj.GenerateResource.Cache
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.exe
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.pdb
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioGanadores.baml
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioGanadores.g.cs
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\RdlCompile.cache
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\obj\Debug\RdlCompile.compiled
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\bin\Debug\itextsharp.dll
+C:\TombolaElectronica\TombolaElectronica\TombolaElectronica\bin\Debug\itextsharp.xml
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\bin\Debug\TombolaElectronica.exe.config
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.exe
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.pdb
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\bin\Debug\TombolaElectronica.exe
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\bin\Debug\TombolaElectronica.pdb
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\bin\Debug\EntityFramework.dll
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\bin\Debug\itextsharp.dll
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\bin\Debug\TombolaData.dll
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\bin\Debug\TombolaData.pdb
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\bin\Debug\EntityFramework.xml
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\bin\Debug\itextsharp.xml
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.csprojResolveAssemblyReference.cache
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioRifa.baml
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\MainWindow.baml
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioEmpleados.g.cs
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioGanadores.g.cs
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioRifa.g.cs
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\MainWindow.g.cs
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioPremios.g.cs
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\App.g.cs
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\GeneratedInternalTypeHelper.g.cs
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica_MarkupCompile.cache
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica_MarkupCompile.lref
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioEmpleados.baml
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioGanadores.baml
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioPremios.baml
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.g.resources
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.Properties.Resources.resources
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.csproj.GenerateResource.Cache
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\RdlCompile.cache
+C:\TombolaElectronica - Copy\TombolaElectronica\TombolaElectronica\obj\Debug\RdlCompile.compiled
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\bin\Debug\TombolaElectronica.exe.config
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\bin\Debug\TombolaElectronica.exe
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\bin\Debug\TombolaElectronica.pdb
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\bin\Debug\EntityFramework.dll
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\bin\Debug\TombolaData.dll
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\bin\Debug\TombolaData.pdb
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\bin\Debug\TombolaData.dll.config
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\bin\Debug\EntityFramework.xml
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\bin\Debug\itextsharp.xml
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.csproj.AssemblyReference.cache
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioRifa.baml
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\MainWindow.baml
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioEmpleados.g.cs
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioGanadores.g.cs
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioRifa.g.cs
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\MainWindow.g.cs
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioPremios.g.cs
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\App.g.cs
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\GeneratedInternalTypeHelper.g.cs
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica_MarkupCompile.cache
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica_MarkupCompile.lref
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioEmpleados.baml
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioGanadores.baml
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\FormularioPremios.baml
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.g.resources
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.Properties.Resources.resources
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.csproj.GenerateResource.cache
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.csproj.CoreCompileInputs.cache
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaE.9B3C3EF9.Up2Date
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.exe
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\TombolaElectronica.pdb
+C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaElectronica\obj\Debug\App.baml
