@@ -220,6 +220,12 @@
   <ItemGroup>
     <Resource Include="Images\Gerdau_Metaldom_horizontal.jpg" />
     <Resource Include="Images\gruporica_logo.png" />
+    <Resource Include="Images\evento_fondo.jpg" />
+    <Resource Include="Images\evento_logo60.png" />
+    <Resource Include="Images\evento_vaquita.png" />
+    <Resource Include="Images\evento_estrella.png" />
+    <Resource Include="Images\evento_gruporica_blanco.png" />
+    <Resource Include="Images\evento_gruporica_color.png" />
     <Resource Include="Images\gruporica_logo_hd.png" />
     <Resource Include="Images\sorteosoloeuros2014.png" />
     <Resource Include="Images\tombola_rica.png" />

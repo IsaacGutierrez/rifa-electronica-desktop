@@ -1,26 +1,71 @@
-<Application x:Class="TombolaElectronica.App"
+﻿<Application x:Class="TombolaElectronica.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <!-- Grupo Rica palette -->
-        <Color x:Key="RicaBlueColor">#FF1B3A9C</Color>
-        <Color x:Key="RicaBlueDarkColor">#FF12276B</Color>
-        <Color x:Key="RicaRedColor">#FFE4002B</Color>
+        <!-- 60 Aniversario Grupo Rica: circo / carnaval (navy marquee, red + cream sunburst, gold bulbs) -->
+        <Color x:Key="RicaBlueColor">#FF0A2F6B</Color>
+        <Color x:Key="RicaBlueDarkColor">#FF061D45</Color>
+        <Color x:Key="RicaRedColor">#FFC0281E</Color>
+        <Color x:Key="GoldColor">#FFF5B301</Color>
+        <Color x:Key="GoldDeepColor">#FFDE8A1E</Color>
+        <Color x:Key="CreamColor">#FFF7ECD2</Color>
         <SolidColorBrush x:Key="RicaBlue" Color="{StaticResource RicaBlueColor}" />
         <SolidColorBrush x:Key="RicaBlueDark" Color="{StaticResource RicaBlueDarkColor}" />
         <SolidColorBrush x:Key="RicaRed" Color="{StaticResource RicaRedColor}" />
-        <SolidColorBrush x:Key="SurfaceBrush" Color="#FFF3F5FB" />
-        <SolidColorBrush x:Key="CardBrush" Color="White" />
-        <SolidColorBrush x:Key="LineBrush" Color="#FFD9DEEC" />
-        <SolidColorBrush x:Key="TextBrush" Color="#FF1F2937" />
-        <SolidColorBrush x:Key="MutedBrush" Color="#FF6B7280" />
-        <SolidColorBrush x:Key="RowAltBrush" Color="#FFF3F5FB" />
-        <SolidColorBrush x:Key="RowSelectBrush" Color="#FFDCE4FA" />
+        <SolidColorBrush x:Key="GoldBrush" Color="{StaticResource GoldColor}" />
+        <SolidColorBrush x:Key="GoldDeepBrush" Color="{StaticResource GoldDeepColor}" />
+        <SolidColorBrush x:Key="CreamBrush" Color="{StaticResource CreamColor}" />
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#FFA43628" />
+        <SolidColorBrush x:Key="CardBrush" Color="#FFFFFBF1" />
+        <SolidColorBrush x:Key="LineBrush" Color="#FFE0C896" />
+        <SolidColorBrush x:Key="TextBrush" Color="#FF2B1B12" />
+        <SolidColorBrush x:Key="MutedBrush" Color="#FF7A6247" />
+        <SolidColorBrush x:Key="RowAltBrush" Color="#FFFBF1DA" />
+        <SolidColorBrush x:Key="RowSelectBrush" Color="#FFF6D77E" />
 
-        <DropShadowEffect x:Key="CardShadow" Color="#FF1B3A9C" Opacity="0.18" BlurRadius="18" ShadowDepth="3" Direction="270" />
+        <!-- Sunburst backdrop used by every window -->
+        <ImageBrush x:Key="SunburstBrush" ImageSource="Images/evento_fondo.jpg" Stretch="UniformToFill" />
 
-        <DropShadowEffect x:Key="WindowShadow" Color="Black" Opacity="0.35" BlurRadius="24" ShadowDepth="0" />
+        <!-- Marquee header: navy with a subtle vertical gradient -->
+        <LinearGradientBrush x:Key="MarqueeBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+            <GradientStop Color="#FF123E86" Offset="0" />
+            <GradientStop Color="#FF0A2F6B" Offset="0.55" />
+            <GradientStop Color="#FF061D45" Offset="1" />
+        </LinearGradientBrush>
+
+        <FontFamily x:Key="DisplayFont">Rockwell, Georgia, Segoe UI</FontFamily>
+
+        <DropShadowEffect x:Key="CardShadow" Color="#FF3A0F08" Opacity="0.35" BlurRadius="18" ShadowDepth="4" Direction="270" />
+        <DropShadowEffect x:Key="WindowShadow" Color="Black" Opacity="0.45" BlurRadius="24" ShadowDepth="0" />
+        <DropShadowEffect x:Key="BulbGlow" Color="#FFFFC933" Opacity="0.9" BlurRadius="9" ShadowDepth="0" />
+
+        <!-- Row of marquee light bulbs (stretches to the width of its container) -->
+        <Style x:Key="BulbLine" TargetType="Line">
+            <Setter Property="X1" Value="0" />
+            <Setter Property="X2" Value="1" />
+            <Setter Property="Stretch" Value="Fill" />
+            <Setter Property="Stroke" Value="#FFFFE49A" />
+            <Setter Property="StrokeThickness" Value="7" />
+            <Setter Property="StrokeDashArray" Value="0.01 2.4" />
+            <Setter Property="StrokeDashCap" Value="Round" />
+            <Setter Property="Height" Value="7" />
+            <Setter Property="Effect" Value="{StaticResource BulbGlow}" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+            <Setter Property="Margin" Value="28,0,28,-18" />
+        </Style>
+
+        <Style x:Key="WindowTitle" TargetType="Label">
+            <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="40" />
+            <Setter Property="Foreground" Value="{StaticResource CreamBrush}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Effect">
+                <Setter.Value><DropShadowEffect Color="Black" Opacity="0.5" BlurRadius="6" ShadowDepth="2" /></Setter.Value>
+            </Setter>
+        </Style>
 
         <Style x:Key="CloseButton" TargetType="Button">
             <Setter Property="Width" Value="34" />
@@ -86,6 +131,7 @@
             <Setter Property="FontFamily" Value="Segoe UI" />
             <Setter Property="FontSize" Value="14" />
             <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="Background" Value="White" />
             <Setter Property="Padding" Value="6,2" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
             <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
@@ -99,10 +145,11 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource RicaBlue}" />
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource GoldDeepBrush}" />
+                                <Setter TargetName="bd" Property="BorderThickness" Value="2" />
                             </Trigger>
                             <Trigger Property="IsReadOnly" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#FFF3F5FB" />
+                                <Setter TargetName="bd" Property="Background" Value="#FFF6EBD0" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -118,12 +165,13 @@
 
         <!-- Buttons -->
         <Style x:Key="RicaButton" TargetType="Button">
-            <Setter Property="FontFamily" Value="Segoe UI Semibold" />
+            <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+            <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="FontSize" Value="15" />
             <Setter Property="Foreground" Value="White" />
             <Setter Property="Background" Value="{StaticResource RicaBlue}" />
-            <Setter Property="BorderBrush" Value="{StaticResource RicaBlue}" />
-            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+            <Setter Property="BorderThickness" Value="2" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Padding" Value="14,4" />
             <Setter Property="Template">
@@ -151,10 +199,10 @@
         <Style TargetType="Button" BasedOn="{StaticResource RicaButton}" />
         <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource RicaButton}">
             <Setter Property="Background" Value="{StaticResource RicaRed}" />
-            <Setter Property="BorderBrush" Value="{StaticResource RicaRed}" />
+            <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
         </Style>
         <Style x:Key="OutlineButton" TargetType="Button" BasedOn="{StaticResource RicaButton}">
-            <Setter Property="Background" Value="White" />
+            <Setter Property="Background" Value="{StaticResource CreamBrush}" />
             <Setter Property="Foreground" Value="{StaticResource RicaBlue}" />
             <Setter Property="BorderBrush" Value="{StaticResource RicaBlue}" />
             <Setter Property="BorderThickness" Value="2" />
@@ -164,14 +212,15 @@
         <Style TargetType="DataGridColumnHeader">
             <Setter Property="Background" Value="{StaticResource RicaBlue}" />
             <Setter Property="Foreground" Value="White" />
-            <Setter Property="FontFamily" Value="Segoe UI Semibold" />
+            <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+            <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="Padding" Value="10,8" />
-            <Setter Property="BorderThickness" Value="0,0,1,0" />
-            <Setter Property="BorderBrush" Value="{StaticResource RicaBlueDark}" />
+            <Setter Property="BorderThickness" Value="0,0,1,3" />
+            <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
             <Setter Property="HorizontalContentAlignment" Value="Left" />
         </Style>
         <Style TargetType="DataGridRow">
-            <Setter Property="Background" Value="White" />
+            <Setter Property="Background" Value="{StaticResource CardBrush}" />
             <Style.Triggers>
                 <Trigger Property="AlternationIndex" Value="1">
                     <Setter Property="Background" Value="{StaticResource RowAltBrush}" />
@@ -184,7 +233,7 @@
         </Style>
         <Style TargetType="DataGridCell">
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Padding" Value="8,5" />
+            <Setter Property="Padding" Value="8,8" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="DataGridCell">
@@ -203,7 +252,7 @@
         </Style>
         <Style TargetType="DataGrid">
             <Setter Property="FontFamily" Value="Segoe UI" />
-            <Setter Property="Background" Value="White" />
+            <Setter Property="Background" Value="{StaticResource CardBrush}" />
             <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
             <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
             <Setter Property="BorderThickness" Value="1" />

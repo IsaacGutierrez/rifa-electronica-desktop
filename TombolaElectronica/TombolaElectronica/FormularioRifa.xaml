@@ -3,17 +3,16 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="FormularioRifa" Height="633.466" Width="928.685" WindowState="Maximized" WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize"
         Background="Transparent" MaxHeight="{x:Static SystemParameters.MaximizedPrimaryScreenHeight}" MaxWidth="{x:Static SystemParameters.MaximizedPrimaryScreenWidth}">
-    <Grid Margin="10"><Border CornerRadius="20" Background="{StaticResource SurfaceBrush}" Effect="{StaticResource WindowShadow}"><Grid>
+    <Grid Margin="10"><Border CornerRadius="20" Background="{StaticResource SunburstBrush}" Effect="{StaticResource WindowShadow}"><Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
         <!-- Header band -->
-        <Border Name="frame1" Grid.Row="0" Height="121" Background="{StaticResource RicaBlue}" BorderBrush="{StaticResource RicaRed}" BorderThickness="0,0,0,5" CornerRadius="20,20,0,0" />
-        <Border Grid.Row="0" Background="White" CornerRadius="14" Padding="24,8" Margin="0,10,0,14" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Image Name="image2" Stretch="Uniform" Source="Images/gruporica_logo.png" Height="92" />
-        </Border>
+        <Border Name="frame1" Grid.Row="0" Height="121" Background="{StaticResource MarqueeBrush}" BorderBrush="{StaticResource GoldBrush}" BorderThickness="0,0,0,4" CornerRadius="20,20,0,0" />
+        <Line Grid.Row="0" Style="{StaticResource BulbLine}" VerticalAlignment="Bottom" Margin="0,0,0,6" />
+        <Image Grid.Row="0" Name="image2" Stretch="Uniform" Source="Images/evento_gruporica_blanco.png" Height="80" Margin="0,6,0,34" HorizontalAlignment="Center" VerticalAlignment="Center" />
         <CheckBox Grid.Row="0" Content="Imprimir certificado de regalo" Name="Certificado" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="24,0,0,0" FontSize="15" />
         <Button Grid.Row="0" Style="{StaticResource CloseButton}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,18,0" Click="BtnClose_Click" />
         <Label Grid.Row="0" Content="" Margin="0,0,70,0" VerticalAlignment="Center" FontSize="30" FontWeight="Bold" Foreground="White" HorizontalAlignment="Right" Name="txtRonda"/>
@@ -31,8 +30,11 @@
             </Border>
         </StackPanel>
 
+        <!-- Mascot (sits behind the card, beside it) -->
+        <Image Grid.Row="1" Source="Images/evento_vaquita.png" Height="400" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10,0,0,12" IsHitTestVisible="False" Effect="{StaticResource CardShadow}" />
+
         <!-- Raffle card -->
-        <Border Grid.Row="1" Name="CuadroTombola" Background="White" CornerRadius="24" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+        <Border Grid.Row="1" Name="CuadroTombola" Background="{StaticResource CardBrush}" CornerRadius="24" BorderBrush="{StaticResource GoldDeepBrush}" BorderThickness="3"
                 MaxWidth="1100" Margin="28,24,28,28" VerticalAlignment="Center" HorizontalAlignment="Stretch" Padding="30,20" Effect="{StaticResource CardShadow}">
             <Grid Name="grid1">
                 <Grid.ColumnDefinitions>
@@ -47,17 +49,17 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="Label" FontFamily="Segoe UI Light" FontSize="43" Foreground="{StaticResource RicaBlue}" HorizontalContentAlignment="Center" Name="txtArea" />
+                <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="Label" FontFamily="{StaticResource DisplayFont}" FontWeight="Bold" FontSize="43" Foreground="{StaticResource RicaBlue}" HorizontalContentAlignment="Center" Name="txtArea" />
                 <Grid Grid.Row="0" Grid.Column="2" Grid.RowSpan="3" Width="250" Height="250" Margin="24,0,0,0" VerticalAlignment="Center" Effect="{StaticResource CardShadow}">
-                    <Ellipse StrokeThickness="14" Stroke="{StaticResource RicaBlue}">
+                    <Ellipse StrokeThickness="14" Stroke="{StaticResource RicaRed}">
                         <Ellipse.Fill>
                             <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
                                 <GradientStop Color="#FFFFFFFF" Offset="0" />
-                                <GradientStop Color="#FFDCE4FA" Offset="1" />
+                                <GradientStop Color="#FFF6D77E" Offset="1" />
                             </LinearGradientBrush>
                         </Ellipse.Fill>
                     </Ellipse>
-                    <Ellipse Width="222" Height="222" StrokeThickness="3" Stroke="{StaticResource RicaRed}" />
+                    <Ellipse Width="222" Height="222" StrokeThickness="3" Stroke="{StaticResource GoldBrush}" />
                     <Canvas Width="200" Height="200" RenderTransformOrigin="0.5,0.5">
                         <Canvas.RenderTransform><RotateTransform x:Name="drumRot" Angle="0" /></Canvas.RenderTransform>
                         <Line X1="100" Y1="6" X2="100" Y2="194" Stroke="#FFB8C4E8" StrokeThickness="2" />
@@ -77,7 +79,7 @@
                     <Label Width="96" Height="96" FontFamily="Segoe UI Semibold" FontSize="38" Foreground="White" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Padding="0" Name="txtTimer" />
                 </Grid>
 
-                <Border Grid.Row="1" Grid.Column="0" Name="imgRegalo" Cursor="Hand" Width="150" Height="120" Margin="0,30,0,10" CornerRadius="20" Background="{StaticResource RicaBlue}" Effect="{StaticResource CardShadow}" ToolTip="Mostrar el premio a sortear" MouseDown="imgRegalo_MouseDown">
+                <Border Grid.Row="1" Grid.Column="0" Name="imgRegalo" Cursor="Hand" Width="150" Height="120" Margin="0,30,0,10" CornerRadius="20" Background="{StaticResource RicaBlue}" BorderBrush="{StaticResource GoldBrush}" BorderThickness="3" Effect="{StaticResource CardShadow}" ToolTip="Mostrar el premio a sortear" MouseDown="imgRegalo_MouseDown">
                     <Border.Style>
                         <Style TargetType="Border">
                             <Style.Triggers>
@@ -95,7 +97,7 @@
                     <Label FontSize="35" FontFamily="Segoe UI Semibold" Foreground="{StaticResource RicaBlue}" Name="LabelPremio" RenderTransformOrigin="0,0.5"><Label.RenderTransform><ScaleTransform x:Name="scalePremio" /></Label.RenderTransform></Label>
                 </StackPanel>
 
-                <Border Grid.Row="2" Grid.Column="0" Name="imageEmpleado" Cursor="Hand" Width="150" Height="120" Margin="0,10" CornerRadius="20" Background="{StaticResource RicaRed}" Effect="{StaticResource CardShadow}" ToolTip="Sortear el ganador" MouseDown="imageEmpleado_MouseDown">
+                <Border Grid.Row="2" Grid.Column="0" Name="imageEmpleado" Cursor="Hand" Width="150" Height="120" Margin="0,10" CornerRadius="20" Background="{StaticResource RicaRed}" BorderBrush="{StaticResource GoldBrush}" BorderThickness="3" Effect="{StaticResource CardShadow}" ToolTip="Sortear el ganador" MouseDown="imageEmpleado_MouseDown">
                     <Border.Style>
                         <Style TargetType="Border">
                             <Style.Triggers>
@@ -115,8 +117,8 @@
                 </StackPanel>
 
                 <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,24,0,0">
-                    <Button Content="Confirmar ganador" FontSize="24" Height="60" Width="240" Margin="12,0" Name="bt_OK" Click="bt_OK_Click" />
-                    <Button Content="Anular sorteo" Style="{StaticResource DangerButton}" FontSize="24" Height="60" Width="240" Margin="12,0" Name="bt_Anular" Click="bt_Anular_Click" />
+                    <Button Content="Confirmar ganador" FontSize="22" Height="60" Width="290" Margin="12,0" Name="bt_OK" Click="bt_OK_Click" />
+                    <Button Content="Anular sorteo" Style="{StaticResource DangerButton}" FontSize="22" Height="60" Width="290" Margin="12,0" Name="bt_Anular" Click="bt_Anular_Click" />
                     <Button Content="Cancelar" Style="{StaticResource OutlineButton}" FontSize="24" ForceCursor="False" Height="60" Width="240" Margin="12,0" Name="bt_Cancelar" Click="bt_Cancelar_Click" />
                 </StackPanel>
 
