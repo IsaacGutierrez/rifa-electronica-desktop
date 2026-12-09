@@ -23,3 +23,16 @@ C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaData\obj\Debug\Tombol
 C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaData\obj\Debug\TombolaD.EAECD6D1.Up2Date
 C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaData\obj\Debug\TombolaData.dll
 C:\Users\isaac.gutierrez\Desktop\TombolaElectronica\TombolaData\obj\Debug\TombolaData.pdb
+C:\Users\isaac.gutierrez\Development\rifa-electronica-desktop\TombolaElectronica\TombolaData\bin\Debug\TombolaData.dll.config
+C:\Users\isaac.gutierrez\Development\rifa-electronica-desktop\TombolaElectronica\TombolaData\bin\Debug\TombolaData.dll
+C:\Users\isaac.gutierrez\Development\rifa-electronica-desktop\TombolaElectronica\TombolaData\bin\Debug\TombolaData.pdb
+C:\Users\isaac.gutierrez\Development\rifa-electronica-desktop\TombolaElectronica\TombolaData\bin\Debug\EntityFramework.dll
+C:\Users\isaac.gutierrez\Development\rifa-electronica-desktop\TombolaElectronica\TombolaData\bin\Debug\EntityFramework.xml
+C:\Users\isaac.gutierrez\Development\rifa-electronica-desktop\TombolaElectronica\TombolaData\obj\Debug\TombolaData.csproj.AssemblyReference.cache
+C:\Users\isaac.gutierrez\Development\rifa-electronica-desktop\TombolaElectronica\TombolaData\obj\Debug\TombolaData.csproj.CoreCompileInputs.cache
+C:\Users\isaac.gutierrez\Development\rifa-electronica-desktop\TombolaElectronica\TombolaData\obj\Debug\TombolaD.EAECD6D1.Up2Date
+C:\Users\isaac.gutierrez\Development\rifa-electronica-desktop\TombolaElectronica\TombolaData\obj\Debug\TombolaData.dll
+C:\Users\isaac.gutierrez\Development\rifa-electronica-desktop\TombolaElectronica\TombolaData\obj\Debug\TombolaData.pdb
+C:\Users\isaac.gutierrez\AppData\Local\Temp\claude\s\819909171140\scratchpad\out\TombolaData.dll.config
+C:\Users\isaac.gutierrez\AppData\Local\Temp\claude\s\819909171140\scratchpad\out\TombolaData.dll
+C:\Users\isaac.gutierrez\AppData\Local\Temp\claude\s\819909171140\scratchpad\out\TombolaData.pdb
