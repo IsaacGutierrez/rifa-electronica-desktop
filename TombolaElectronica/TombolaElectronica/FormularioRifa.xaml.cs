@@ -36,7 +36,8 @@ namespace TombolaElectronica
         string nombreGanador = "";
         string premioGanado = "";
         int _grupo = 0;
-        int cont;
+        private readonly System.Diagnostics.Stopwatch reloj = new System.Diagnostics.Stopwatch();
+        private int duracionMs;
         int selector;
         int contando = 0;
 
@@ -303,13 +304,15 @@ namespace TombolaElectronica
 
         private void IniciarSorteo(int tipo)
         {
-            cont = 100;
+            duracionMs = tipo == 2 ? Convert.ToInt32(VelocidadGanador.SelectedValue) : 5000;
+            VelocidadGanador.IsEnabled = false;
             selector = tipo;
             contando = 1;
             if (porCategoria) ActualizarCategoria();
             myTimer.Interval = 50;
-            txtTimer.Content = cont.ToString();
+            txtTimer.Content = "100";
             SetSpinning(true);
+            reloj.Restart();
             myTimer.Start();
         }
 
@@ -342,15 +345,20 @@ namespace TombolaElectronica
             }
         }
 
-        internal void timer1_Tick(object sender, EventArgs e)
+        private void timer1_Tick(object sender, EventArgs e)
         {
+            ActualizarSorteo(reloj.ElapsedMilliseconds);
+        }
+
+        internal void ActualizarSorteo(long transcurridoMs)
+        {
+            if (contando == 0) return;
             int ndx = 0;
             int ndx2 = 0;
-            contando = 1;
             try
             {
-                txtTimer.Content = cont.ToString();
-                cont--;
+                // Keep the 100-to-0 display independent of timer scheduling delays.
+                txtTimer.Content = Math.Max(0, 100 - 100 * transcurridoMs / duracionMs).ToString();
                 if (selector == 1)
                 {
 
@@ -370,9 +378,11 @@ namespace TombolaElectronica
                     nombreGanador =  _nombres[ndx2];
                 }
 
-                if (cont < 0)
+                if (transcurridoMs >= duracionMs)
                 {
                     myTimer.Stop();
+                    reloj.Stop();
+                    VelocidadGanador.IsEnabled = true;
                     txtTimer.Content = "";
                     SetSpinning(false);
                     if (selector == 2)

@@ -177,6 +177,25 @@ UPDATE Secuencias SET Ronda=11 WHERE ID=1;", Name);
             });
             try
             {
+                Assert.AreEqual("2500", window.VelocidadGanador.SelectedValue);
+                foreach (var speed in new[] { new { Index=0, Ms=5000 }, new { Index=2, Ms=1000 } })
+                {
+                    var trial = new FormularioRifa(true, Open, message => MessageBoxResult.No);
+                    try
+                    {
+                        trial.Certificado.IsChecked = false;
+                        trial.VelocidadGanador.SelectedIndex = speed.Index;
+                        trial.categorias.SelectedValue = "TV";
+                        trial.imageEmpleado.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        Assert.IsFalse(trial.VelocidadGanador.IsEnabled);
+                        trial.ActualizarSorteo(speed.Ms - 1);
+                        Assert.IsFalse(trial.bt_OK.IsEnabled);
+                        trial.ActualizarSorteo(speed.Ms);
+                        Assert.IsTrue(trial.bt_OK.IsEnabled);
+                        Assert.IsTrue(trial.VelocidadGanador.IsEnabled);
+                    }
+                    finally { trial.Close(); }
+                }
                 window.Certificado.IsChecked = false;
                 Assert.IsFalse(window.imageEmpleado.IsEnabled);
                 Assert.IsFalse(window.bt_OK.IsEnabled);
@@ -187,7 +206,13 @@ UPDATE Secuencias SET Ronda=11 WHERE ID=1;", Name);
                 Assert.IsFalse(window.categorias.IsEnabled);
                 Assert.IsFalse(window.bt_OK.IsEnabled);
                 Assert.IsFalse(window.imageEmpleado.IsEnabled);
-                for (int i=0; i<=100; i++) window.timer1_Tick(null, EventArgs.Empty);
+                Assert.IsFalse(window.VelocidadGanador.IsEnabled);
+                window.ActualizarSorteo(1250);
+                Assert.AreEqual("50", window.txtTimer.Content);
+                window.ActualizarSorteo(2499);
+                Assert.IsFalse(window.bt_OK.IsEnabled);
+                window.ActualizarSorteo(2500);
+                Assert.IsTrue(window.VelocidadGanador.IsEnabled);
                 Assert.IsTrue(window.bt_OK.IsEnabled);
                 StringAssert.Contains(window.detalleCategoria.Text, "10");
                 window.bt_Anular.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));

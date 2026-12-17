@@ -13,7 +13,20 @@
         <Border Name="frame1" Grid.Row="0" Height="121" Background="{StaticResource MarqueeBrush}" BorderBrush="{StaticResource GoldBrush}" BorderThickness="0,0,0,4" CornerRadius="20,20,0,0" />
         <Line Grid.Row="0" Style="{StaticResource BulbLine}" VerticalAlignment="Bottom" Margin="0,0,0,6" />
         <Image Grid.Row="0" Name="image2" Stretch="Uniform" Source="Images/evento_gruporica_blanco.png" Height="80" Margin="0,6,0,34" HorizontalAlignment="Center" VerticalAlignment="Center" />
-        <CheckBox Grid.Row="0" Content="Imprimir certificado de regalo" Name="Certificado" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="24,0,0,0" FontSize="15" />
+        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,14,0,0">
+            <CheckBox Content="Imprimir certificado de regalo" Name="Certificado" FontSize="15" />
+            <StackPanel Orientation="Horizontal" Margin="0,9,0,0">
+                <Label Content="Velocidad" Foreground="White" FontSize="15" Padding="0,0,12,0"
+                       VerticalAlignment="Center" Target="{Binding ElementName=VelocidadGanador}" />
+                <ComboBox Name="VelocidadGanador" Width="166" Height="32" FontSize="15"
+                          VerticalContentAlignment="Center" SelectedIndex="1" SelectedValuePath="Tag"
+                          ToolTip="Duración del sorteo del ganador" AutomationProperties.Name="Velocidad del sorteo">
+                    <ComboBoxItem Content="Normal (5 s)" Tag="5000" />
+                    <ComboBoxItem Content="Rápida (2.5 s)" Tag="2500" />
+                    <ComboBoxItem Content="Exprés (1 s)" Tag="1000" />
+                </ComboBox>
+            </StackPanel>
+        </StackPanel>
         <Button Grid.Row="0" Style="{StaticResource CloseButton}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,18,0" Click="BtnClose_Click" />
         <Label Grid.Row="0" Content="" Margin="0,0,70,0" VerticalAlignment="Center" FontSize="30" FontWeight="Bold" Foreground="White" HorizontalAlignment="Right" Name="txtRonda"/>
 
