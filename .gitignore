@@ -7,11 +7,7 @@
 *.rsuser
 
 # .NET and WPF build artifacts
-**/[Bb]in/*
-# Preserve the existing library that has no NuGet package reference.
-!/TombolaElectronica/TombolaElectronica/bin/Debug/
-/TombolaElectronica/TombolaElectronica/bin/Debug/*
-!/TombolaElectronica/TombolaElectronica/bin/Debug/itextsharp.dll
+[Bb]in/
 [Oo]bj/
 *_wpftmp.csproj
 *.binlog
