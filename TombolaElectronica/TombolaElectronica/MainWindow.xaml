@@ -31,6 +31,15 @@
             </StackPanel>
         </Border>
 
+        <Button Grid.Row="1" Content="Importar empleados" Click="ImportarEmpleados_Click"
+                HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="24,0,0,82"
+                Width="205" Height="44" FontSize="16" ToolTip="Revisar y reemplazar la lista desde Excel" />
+
+        <Button Grid.Row="1" Content="Reiniciar rifa" Click="ReiniciarRifa_Click"
+                Style="{StaticResource DangerButton}" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                Margin="24,0,0,24" Width="174" Height="44" FontSize="17"
+                ToolTip="Borrar los ganadores y restablecer los empleados, premios y rondas" />
+
         <!-- Center -->
         <StackPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
             <Image Name="image2" Stretch="Uniform" Source="Images/evento_gruporica_blanco.png" Height="210" HorizontalAlignment="Center" Cursor="Hand" MouseDown="image2_MouseDown">
@@ -38,7 +47,8 @@
                     <DropShadowEffect Color="#FF1A0502" Opacity="0.75" BlurRadius="16" ShadowDepth="4" Direction="270" />
                 </Image.Effect>
             </Image>
-            <Image Name="image1" Margin="0,44,0,0" Stretch="Uniform" Source="Images/evento_logo60.png" Height="294" Cursor="Hand" MouseDown="image1_MouseDown" />
+            <Button Content="Rifa por categoría" Click="RifaCategoria_Click" Width="300" Height="52" Margin="0,16,0,0" FontSize="21" />
+            <Image Name="image1" Margin="0,12,0,0" Stretch="Uniform" Source="Images/evento_logo60.png" Height="294" Cursor="Hand" MouseDown="image1_MouseDown" />
         </StackPanel>
         <Image Grid.Row="1" Source="Images/evento_vaquita.png" Height="460" Stretch="Uniform" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,40,0" IsHitTestVisible="False" Effect="{StaticResource CardShadow}" />
     </Grid></Border></Grid>

@@ -1,2 +1,37 @@
-
+# Visual Studio workspace and per-user preferences
 .vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# .NET and WPF build artifacts
+**/[Bb]in/*
+# Preserve the existing library that has no NuGet package reference.
+!/TombolaElectronica/TombolaElectronica/bin/Debug/
+/TombolaElectronica/TombolaElectronica/bin/Debug/*
+!/TombolaElectronica/TombolaElectronica/bin/Debug/itextsharp.dll
+[Oo]bj/
+*_wpftmp.csproj
+*.binlog
+
+# Test runs and coverage
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage.cobertura.xml
+coverage.opencover.xml
+
+# Local database files and backups
+*.mdf
+*.ldf
+*.ndf
+*.bak
+
+# Temporary files and Windows metadata
+~$*
+*.tmp
+Thumbs.db
+Desktop.ini

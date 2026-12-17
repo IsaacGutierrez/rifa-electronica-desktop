@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -42,29 +42,67 @@ namespace TombolaElectronica
         private void Window_Loaded_1(object sender, RoutedEventArgs e)
         {
 
-            TombolaElectronica.DataSet1 dataSet1 = ((TombolaElectronica.DataSet1)(this.FindResource("dataSet1")));
-            // Load data into the table Ganadores. You can modify this code as needed.
-            TombolaElectronica.DataSet1TableAdapters.GanadoresTableAdapter dataSet1GanadoresTableAdapter = new TombolaElectronica.DataSet1TableAdapters.GanadoresTableAdapter();
-            dataSet1GanadoresTableAdapter.Fill(dataSet1.Ganadores);
-            System.Windows.Data.CollectionViewSource ganadoresViewSource = ((System.Windows.Data.CollectionViewSource)(this.FindResource("ganadoresViewSource")));
-            ganadoresViewSource.View.MoveCurrentToFirst();
+            using (var db = new TombolaDBEntities())
+                ganadoresDataGrid.ItemsSource = db.Ganadores.OrderBy(g => g.Nombre).ThenBy(g => g.Codigo).ToList();
+        }
+
+        private void BuscarNombreChanged(object sender, TextChangedEventArgs e)
+        {
+            if (ganadoresDataGrid == null) return;
+            string texto = buscarNombre.Text.Trim();
+            ganadoresDataGrid.Items.Filter = item =>
+                Coincide((Ganadores)item, texto);
+        }
+
+        internal static bool Coincide(Ganadores ganador, string texto)
+        {
+            return (ganador.Nombre ?? "").IndexOf(texto, StringComparison.CurrentCultureIgnoreCase) >= 0;
+        }
+
+
+        private void ExportarExcel_Click(object sender, RoutedEventArgs e)
+        {
+            var filas = ganadoresDataGrid.Items.OfType<Ganadores>().ToList();
+            if (filas.Count == 0)
+            {
+                MessageBox.Show("No hay ganadores visibles para exportar.", "Exportar a Excel");
+                return;
+            }
+
+            var dialogo = new Microsoft.Win32.SaveFileDialog
+            {
+                Title = "Exportar ganadores a Excel",
+                Filter = "Libro de Excel (*.xlsx)|*.xlsx",
+                DefaultExt = ".xlsx",
+                FileName = "Ganadores_" + DateTime.Now.ToString("yyyyMMdd_HHmmss")
+            };
+            if (dialogo.ShowDialog(this) != true) return;
+            try
+            {
+                ExcelGanadores.Guardar(dialogo.FileName, filas);
+                MessageBox.Show("Ganadores exportados: " + filas.Count, "Exportar a Excel");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "No se pudo guardar el archivo de Excel");
+            }
         }
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
-            object item = ganadoresDataGrid.SelectedItem;
-            codigo = (ganadoresDataGrid.SelectedCells[0].Column.GetCellContent(item) as TextBlock).Text;
-            nombre = (ganadoresDataGrid.SelectedCells[1].Column.GetCellContent(item) as TextBlock).Text;
-            premio = (ganadoresDataGrid.SelectedCells[2].Column.GetCellContent(item) as TextBlock).Text;
-            string grupo = (ganadoresDataGrid.SelectedCells[3].Column.GetCellContent(item) as TextBlock).Text;
-            //MessageBox.Show(codigo+nombre+premio+grupo);
-
-            switch (int.Parse(grupo))
+            var ganador = ganadoresDataGrid.SelectedItem as Ganadores;
+            if (ganador == null)
             {
-                case 1: localidad = "GRUPO RICA"; break;
-                case 2: localidad = "GRUPO RICA"; break;
-                case 3: localidad = "GRUPO RICA"; break;
+                MessageBox.Show("Seleccione un ganador para imprimir.");
+                return;
             }
+            codigo = ganador.Codigo.ToString();
+            nombre = ganador.Nombre;
+            premio = ganador.Premio ?? "";
+            int finId = premio.IndexOf("] ", StringComparison.Ordinal);
+            if (premio.StartsWith("[ID ", StringComparison.Ordinal) && finId > 4)
+                premio = premio.Substring(finId + 2);
+            localidad = "GRUPO RICA";
 
             System.Windows.Forms.PrintPreviewDialog PrintPreviewDialog1 = new System.Windows.Forms.PrintPreviewDialog();
             PrintPreviewDialog1.Document = PreparePrintDocument();

@@ -1,0 +1,31 @@
+﻿<Window x:Class="TombolaElectronica.ImportarEmpleados"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Importar empleados" WindowStartupLocation="CenterOwner" Width="1040" Height="590"
+        MinWidth="790" MinHeight="460" Background="White">
+    <DockPanel Margin="22">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Revisar asistencia" FontSize="25" FontWeight="Bold" Foreground="{StaticResource RicaBlue}"/>
+            <TextBlock Name="Resumen" Margin="0,8" FontSize="15"/>
+            <TextBlock Text="Asistió determina la participación. Los ganadores y anulados conservan su estado." TextWrapping="Wrap"/>
+            <TextBlock Margin="0,8,0,12" Text="Nuevos empleados: Grupo Rica, grupo 1. Se conservan la compañía y el grupo de los códigos existentes."/>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+            <TextBlock Name="Aviso" TextWrapping="Wrap" Foreground="DarkRed" FontWeight="SemiBold" Margin="0,14,0,8"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancelar" IsCancel="True" Width="128" Height="40" Style="{StaticResource OutlineButton}" Margin="0,0,10,0"/>
+                <Button Content="Reemplazar lista" Width="190" Height="40" Click="Importar_Click"/>
+            </StackPanel>
+        </StackPanel>
+        <DataGrid Name="Vista" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="85"/>
+                <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="245"/>
+                <DataGridTextColumn Header="Estado final" Binding="{Binding EstatusDescripcion}" Width="120"/>
+                <DataGridTextColumn Header="Localidad" Binding="{Binding Localidad}" Width="125"/>
+                <DataGridTextColumn Header="Puesto" Binding="{Binding Puesto}" Width="210"/>
+                <DataGridTextColumn Header="Departamento" Binding="{Binding Departamento}" Width="250"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
