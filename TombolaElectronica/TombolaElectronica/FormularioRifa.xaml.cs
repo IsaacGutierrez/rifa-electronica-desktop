@@ -231,7 +231,7 @@ namespace TombolaElectronica
                 var grPremios = ms.Premios.Where(o => o.Grupo == _grupo && o.Estatus.Trim() == "0").ToList();
                 //if (grPremios.Count == 0)
                 
-                var grEmpleados = ms.Empleados.Where(o => o.EstatusId == 0 && o.Grupo == _grupo).ToList();
+                var grEmpleados = ms.Empleados.Where(o => o.EstatusId == 0).ToList();
                 _codigos = new string[grEmpleados.Count];
                 _nombres = new string[grEmpleados.Count];
                 _departamento = new string[grEmpleados.Count];
@@ -239,7 +239,7 @@ namespace TombolaElectronica
                 _premio = new string[grPremios.Count];
 
                 int x = 0;
-                foreach (var cod in ms.Empleados.Where(o => o.Grupo == _grupo && o.EstatusId == 0))
+                foreach (var cod in ms.Empleados.Where(o => o.EstatusId == 0))
                 {
                     _codigos[x] = cod.Codigo.ToString();
                     _nombres[x] = cod.Nombre;
@@ -289,7 +289,7 @@ namespace TombolaElectronica
                 if (selector == 2)
                 {
                     //ndx = getAleatorio(grEmpleados.Items.Count - 1);
-                    ndx2 = getAleatorio(_entity.Empleados.Where(o => o.Grupo == _grupo && o.EstatusId == 0).Count() - 1);
+                    ndx2 = getAleatorio(_entity.Empleados.Where(o => o.EstatusId == 0).Count() - 1);
                     LabelGanador.Content = _codigos[ndx2] + "  "+ _nombres[ndx2];
                     codigoGanador = int.Parse(_codigos[ndx2]);
                     nombreGanador =  _nombres[ndx2];
